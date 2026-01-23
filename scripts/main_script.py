@@ -48,27 +48,6 @@ for genome in accession_to_name.keys():
     accession_to_name[genome] = accession_to_name[genome].replace("Candidatus Accumulibacter", "Ca. Acc.")
 
 
-#%% Prepare HMMer profile database
-
-# #Extract the relevant HMMs from the archive
-# print("Extracting HMM database, please stand by")
-# with tarfile.open(f"{HMMsrc}/KOFAM/kofam_profiles.tar.gz", 'r:gz') as tar:
-#     for member in tar.getmembers():
-#         if os.path.basename(member.name)[:-4] in (KOlist+["K00937"]):
-#             print(f"Extracting {member.name}")
-#             tar.extract(member,path=f"{inputdata}/profiles")
-
-     
-# # Put PPK1 profile in project input directory
-# subprocess.call(f"wsl mv \"{inputdata}/profiles/profiles/K00937.hmm\" \"{inputdata}/profiles/KOFAM_PPK1.hmm\"", shell=True)
-
-# # Concatenate NT-sugar HMMer profiles to single file to speed up search routine 
-# subprocess.call("wsl cat ../Input\ data/profiles/profiles/*.hmm > ../Input\ data/profiles/KOFAM_NTsugars.hmm")
-# subprocess.call("wsl rm -rf directory_name ../Input\ data/profiles/profiles/")
-
-# Write file of number of training sequences per profile (for confidence) 
-
-
 # Retrieve reporting thresholds
 thresholds = {}
 #Read and parse HMMer threshold file into directory
@@ -91,8 +70,6 @@ for genome in (genomes+["CP000089.1"]): #We add outgroup: Dechloromonas aromatic
     
     #HMMer search for PPK1 on genome using KEGG KO K00937
     AApath = f"{genomesrc}/genomes_ORFs/{genome}_AA.faa"
-    # if genome == "CP000089.1":
-    #     AApath = f"{outgroupsrc}/genomes_ORFs/CP000089.1_AA.faa"
     
     out = BFnc.runHMMer(AApath, dbpath, thresholds, SingleCopyBest = True)
     
@@ -103,10 +80,6 @@ for genome in (genomes+["CP000089.1"]): #We add outgroup: Dechloromonas aromatic
     
     #Retrieve nucleotide sequences of found PPK1 genes
     fna = BpySeq.parse(f"{genomesrc}/genomes_ORFs/{genome}_NA.fna","fasta")
-    # if genome == "CP000089.1":
-    #     fna = BpySeq.parse(f"{outgroupsrc}/genomes_ORFs/CP000089.1_NA.fna","fasta")
-    # else:
-    #     fna = BpySeq.parse(f"{genomesrc}/genomes_ORFs/{genome}_NA.fna","fasta")
     
     for record in fna:
         if record.id == list(out)[0]:

@@ -21,12 +21,9 @@ import time
 
 def runHMMer(genome, profiledb, thresholds, SingleCopyBest = False, ReportToFile = None):
        
-    # hmmer_command = f"hmmsearch --domtblout hmmoutput.txt \"{profiledb}\" \"{genome}\""
     hmmer_command = f'hmmsearch --domtblout hmmoutput.txt "{profiledb}" "{genome}" > /dev/null 2>&1'
     subprocess.run(hmmer_command, shell=True, check=True)
     time.sleep(0.2)
-    # hmm_command = ["wsl", "hmmsearch", "--domtblout", "hmmoutput.txt", f"\"{profiledb}\"", f"\"{genome}\""]
-    # process = subprocess.Popen(hmm_command, stdout=subprocess.PIPE, universal_newlines=True)
     
     results = BpySrc.parse('hmmoutput.txt', 'hmmsearch3-domtab')
     HitDir = {}
